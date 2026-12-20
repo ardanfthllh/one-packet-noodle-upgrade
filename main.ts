@@ -20,8 +20,8 @@ const ENTRY =
 // Fail loudly (nonzero exit) rather than write an entry the gate refuses.
 function validateEntry(text: string): void {
   const length = [...text].length;
-  if (text.trim().length === 0) {
-    throw new Error("entry is empty or only whitespace");
+  if (text.trim().length === 0 || text !== text.trim()) {
+    throw new Error("entry is empty, padded, or only whitespace");
   }
   if (length < 1 || length > 180) {
     throw new Error(`entry is ${length} characters; the gate allows 1-180`);
